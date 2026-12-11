@@ -27,3 +27,23 @@ const element = {
 // props is another object, it has all the keys and values from the JSX attributes. It also has a special property: children
 
 // children in this case is a string, but it's usually an array with more elements. That's why elements are also trees.
+
+// 4. one more place left to replace is ReactDOM.render line
+// render is where React changes the DOM
+
+// first we will create a node using the element type, in this case h1
+const node = document.createElement(element.type);
+
+// then we assign all the element props to the node - here it's just the title
+node['title'] = element.props.title;
+
+// next we create the nodes for the children - here we have a string as a child so we create a text node
+// using textNode instead of innerText will allow us to treat all elements in the same way later
+const text = document.createTextNode('');
+text['nodeValue'] = element.props.children;
+
+// 5. Now we will append the text inside the h1 node and h1 node to container (root node taken from the DOM)
+node.append(text);
+container.append(node);
+
+// 6. Final code after transitioned to JS from JSX or React code
